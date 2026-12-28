@@ -1,5 +1,7 @@
 # Hotel Reservation Audit Agent
 
+[![Tests](https://github.com/armanhooman/hotel-reservation-audit-agent/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/armanhooman/hotel-reservation-audit-agent/actions/workflows/tests.yml)
+
 A Persian-language Streamlit application that helps a hotel manager trace reservations from the booking site through the initial export to the final report. A local Qwen model chooses audit tools, reads their results, and decides whether to investigate further.
 
 [Watch the 1:45 demo](docs/media/demo.mp4) · [Inspect the recorded tool calls](Model-Decision-Evidence.json) · [Run locally](#run-locally)
@@ -68,6 +70,8 @@ Open the local address printed by Streamlit, usually `http://localhost:8501`. If
 **Try the demo:** Select **July 2025** in the audit tab and ask `فهرست اولیه و گزارش مدیر را مقایسه کن. اگر رزروی جا افتاده، دلیلش را پیدا کن. اگر هیچ رزروی جا نیفتاده، بررسی را تمام کن.` Open the tool trace below the result. Enable the training reports in the report selector and try the same question on **D**.
 
 ## Tests and recorded results
+
+GitHub Actions runs the unit and dashboard tests, evidence scenarios, and free-form questions in offline mode on pushes and pull requests targeting `main`. The offline checks run without Ollama or an API key. Use the Ollama commands below to reproduce the live model checks locally.
 
 ```bash
 python -m unittest -q

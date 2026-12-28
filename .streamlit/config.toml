@@ -1,0 +1,24 @@
+[theme]
+base = "light"
+primaryColor = "#086A62"
+backgroundColor = "#F3F7F9"
+secondaryBackgroundColor = "#E9F2F4"
+textColor = "#162E3E"
+font = "Vazirmatn, sans-serif"
+headingFont = "Vazirmatn, sans-serif"
+baseFontSize = 17
+
+[[theme.fontFaces]]
+family = "Vazirmatn"
+url = "app/static/fonts/Vazirmatn.woff2"
+weight = "100 900"
+style = "normal"
+
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

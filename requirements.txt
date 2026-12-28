@@ -1,0 +1,6 @@
+# Python 3.10 or later.
+# The OpenAI client also connects to the local Ollama server.
+openai>=2,<3
+streamlit>=1.55,<2
+
+# Local mode also requires Ollama and qwen3:4b-instruct, installed separately.

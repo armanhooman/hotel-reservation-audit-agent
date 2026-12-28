@@ -1,0 +1,41 @@
+# Credentials and local overrides
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets.toml
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python environments, caches, and build outputs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.python-version
+*.egg-info/
+build/
+dist/
+
+# Editor settings and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local deliverables and run output
+/Hotel-Agent-Instructor/
+*.zip
+*.exe
+*.log
+*.pptx
+*.pdf
+/*.mp4

@@ -1,0 +1,250 @@
+{
+  "model": "qwen3:4b-instruct",
+  "question": "فهرست اولیه و گزارش مدیر را مقایسه کن. اگر رزروی جا افتاده، دلیلش را پیدا کن. اگر هیچ رزروی جا نیفتاده، بررسی را تمام کن.",
+  "runs": [
+    {
+      "run_id": "M07",
+      "passed": true,
+      "tool_trace": [
+        {
+          "tool": "compare_reservation_ids",
+          "arguments": {
+            "from_stage": "extracted",
+            "run_id": "M07",
+            "to_stage": "report"
+          },
+          "result": {
+            "missing_count": 14,
+            "missing_ids": [
+              "13273",
+              "13274",
+              "13275",
+              "13276",
+              "13277",
+              "13278",
+              "13279",
+              "13280",
+              "13281",
+              "13282",
+              "13283",
+              "13284",
+              "13286",
+              "13288"
+            ],
+            "added_count": 0,
+            "added_ids": []
+          },
+          "initiated_by": "model",
+          "model_turn": 1,
+          "call_id": "Rn06bPRbfG4H9aYrjbSIP4XHFVaoQoo5"
+        },
+        {
+          "tool": "inspect_rejections",
+          "arguments": {
+            "run_id": "M07",
+            "stage": "validation",
+            "reservation_ids": [
+              "13273",
+              "13274",
+              "13275",
+              "13276",
+              "13277",
+              "13278",
+              "13279",
+              "13280",
+              "13281",
+              "13282",
+              "13283",
+              "13284",
+              "13286",
+              "13288"
+            ]
+          },
+          "result": {
+            "file_available": true,
+            "reasons": {
+              "تاریخ ورود در دادهٔ ارسالی گزارش خالی است": {
+                "count": 4,
+                "reservation_ids": [
+                  "13281",
+                  "13282",
+                  "13283",
+                  "13284"
+                ]
+              },
+              "نوع اتاق در فهرست گزارش تعریف نشده است": {
+                "count": 8,
+                "reservation_ids": [
+                  "13273",
+                  "13274",
+                  "13275",
+                  "13276",
+                  "13277",
+                  "13278",
+                  "13279",
+                  "13280"
+                ]
+              }
+            },
+            "ids_without_events": [
+              "13286",
+              "13288"
+            ]
+          },
+          "initiated_by": "model",
+          "model_turn": 2,
+          "call_id": "7aCCFXWevyh5yejwSiKoSLNlZUbtUu25"
+        }
+      ],
+      "summary": {
+        "title": "۱۴ رزرو از فهرست اولیه به گزارش مدیر نرسید.",
+        "facts": [
+          "چند نمونه از شماره‌های جاافتاده: ۱۳۲۷۳، ۱۳۲۷۴، ۱۳۲۷۵",
+          "برای ۴ رزرو این دلیل ثبت شده است: «تاریخ ورود در دادهٔ ارسالی گزارش خالی است».",
+          "برای ۸ رزرو این دلیل ثبت شده است: «نوع اتاق در فهرست گزارش تعریف نشده است».",
+          "برای ۲ رزرو که در فهرست اولیه بودند و به گزارش مدیر نرسیدند، دلیلی ثبت نشده است."
+        ],
+        "action": "تاریخ ورود رزروهای ردشده را پیش از تهیهٔ دوبارهٔ گزارش بررسی کنید. تعریف نوع اتاق و کانال فروش را در تنظیمات گزارش بررسی کنید. برای رزروهای بدون دلیل، سوابق تهیهٔ گزارش را بررسی کنید.",
+        "tone": "warning"
+      },
+      "answer": "۱۴ رزرو از فهرست اولیه به گزارش مدیر نرسید.\n\nچند نمونه از شماره‌های جاافتاده: ۱۳۲۷۳، ۱۳۲۷۴، ۱۳۲۷۵\n\nبرای ۴ رزرو این دلیل ثبت شده است: «تاریخ ورود در دادهٔ ارسالی گزارش خالی است».\n\nبرای ۸ رزرو این دلیل ثبت شده است: «نوع اتاق در فهرست گزارش تعریف نشده است».\n\nبرای ۲ رزرو که در فهرست اولیه بودند و به گزارش مدیر نرسیدند، دلیلی ثبت نشده است.\n\nتاریخ ورود رزروهای ردشده را پیش از تهیهٔ دوبارهٔ گزارش بررسی کنید. تعریف نوع اتاق و کانال فروش را در تنظیمات گزارش بررسی کنید. برای رزروهای بدون دلیل، سوابق تهیهٔ گزارش را بررسی کنید.",
+      "model_outcome": "finished",
+      "model_turns": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "compare_reservation_ids",
+              "request": "{\"from_stage\":\"extracted\",\"run_id\":\"M07\",\"to_stage\":\"report\"}",
+              "call_id": "Rn06bPRbfG4H9aYrjbSIP4XHFVaoQoo5",
+              "result": {
+                "missing_count": 14,
+                "missing_ids": [
+                  "13273",
+                  "13274",
+                  "13275",
+                  "13276",
+                  "13277",
+                  "13278",
+                  "13279",
+                  "13280",
+                  "13281",
+                  "13282",
+                  "13283",
+                  "13284",
+                  "13286",
+                  "13288"
+                ],
+                "added_count": 0,
+                "added_ids": []
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "inspect_rejections",
+              "request": "{\"run_id\":\"M07\",\"scope\":\"missing_from_report\"}",
+              "call_id": "7aCCFXWevyh5yejwSiKoSLNlZUbtUu25",
+              "result": {
+                "file_available": true,
+                "reasons": {
+                  "تاریخ ورود در دادهٔ ارسالی گزارش خالی است": {
+                    "count": 4,
+                    "reservation_ids": [
+                      "13281",
+                      "13282",
+                      "13283",
+                      "13284"
+                    ]
+                  },
+                  "نوع اتاق در فهرست گزارش تعریف نشده است": {
+                    "count": 8,
+                    "reservation_ids": [
+                      "13273",
+                      "13274",
+                      "13275",
+                      "13276",
+                      "13277",
+                      "13278",
+                      "13279",
+                      "13280"
+                    ]
+                  }
+                },
+                "ids_without_events": [
+                  "13286",
+                  "13288"
+                ]
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 3,
+          "calls": [],
+          "text": "DONE"
+        }
+      ]
+    },
+    {
+      "run_id": "D",
+      "passed": true,
+      "tool_trace": [
+        {
+          "tool": "compare_reservation_ids",
+          "arguments": {
+            "from_stage": "extracted",
+            "run_id": "D",
+            "to_stage": "report"
+          },
+          "result": {
+            "missing_count": 0,
+            "missing_ids": [],
+            "added_count": 0,
+            "added_ids": []
+          },
+          "initiated_by": "model",
+          "model_turn": 1,
+          "call_id": "uFIjevZWrAg9Osxdv8FqAT7Irvny2NTX"
+        }
+      ],
+      "summary": {
+        "title": "رزروهای فهرست اولیه و گزارش مدیر یکسان‌اند.",
+        "facts": [],
+        "action": "",
+        "tone": "good"
+      },
+      "answer": "رزروهای فهرست اولیه و گزارش مدیر یکسان‌اند.",
+      "model_outcome": "finished",
+      "model_turns": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "compare_reservation_ids",
+              "request": "{\"from_stage\":\"extracted\",\"run_id\":\"D\",\"to_stage\":\"report\"}",
+              "call_id": "uFIjevZWrAg9Osxdv8FqAT7Irvny2NTX",
+              "result": {
+                "missing_count": 0,
+                "missing_ids": [],
+                "added_count": 0,
+                "added_ids": []
+              }
+            }
+          ],
+          "text": ""
+        },
+        {
+          "turn": 2,
+          "calls": [],
+          "text": "DONE"
+        }
+      ]
+    }
+  ]
+}
